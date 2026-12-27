@@ -1,0 +1,8 @@
+[Unit]
+Description=Ekran z danymi auta: odczyt sygnalow
+[Service]
+ExecStart=/bin/sh /media/datastore/ui/ekran-auta/dane.sh
+Nice=10
+Restart=no
+StartLimitInterval=600
+StartLimitBurst=3

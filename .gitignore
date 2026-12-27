@@ -1,0 +1,5 @@
+# Files copied from your NAC and packages built from them contain PSA code: do not publish
+/backups/
+*.tgz
+__pycache__/
+*.exe

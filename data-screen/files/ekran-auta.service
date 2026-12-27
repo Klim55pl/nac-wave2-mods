@@ -1,0 +1,11 @@
+[Unit]
+Description=Ekran z danymi auta: otwarcie strony
+[Service]
+Type=oneshot
+ExecStartPre=/bin/rm -f /tmp/ekran-auta.start
+ExecStart=/bin/sh /media/datastore/ui/ekran-auta/start.sh
+# tapniecia w trakcie otwierania zostawiaja plik, a lezacy plik blokuje nastepne
+ExecStopPost=/bin/rm -f /tmp/ekran-auta.start
+TimeoutSec=240
+# wiele szybkich tapniec nie moze zablokowac jednostki .path
+StartLimitInterval=0

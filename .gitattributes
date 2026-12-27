@@ -1,0 +1,10 @@
+* text=auto
+*.sh text eol=lf
+*.qml text eol=lf
+*.js text eol=lf
+*.html -text
+*.path text eol=lf
+*.service text eol=lf
+data-screen/button.qml.txt text eol=lf
+data-screen/files/sygnaly binary
+*.png binary

@@ -1,0 +1,5 @@
+[Unit]
+Description=Ekran z danymi auta: czeka na tapniecie w temperature
+[Path]
+PathExists=/tmp/ekran-auta.start
+Unit=ekran-auta.service

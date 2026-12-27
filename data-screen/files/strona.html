@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>DANE start</title>
+<style>
+html,body{margin:0;width:800px;height:425px;background:#000;color:#eeeeff;font-family:"Peugeot",sans-serif;overflow:hidden;-webkit-user-select:none}
+svg{position:absolute;left:0;top:0}
+.k{position:absolute;white-space:nowrap}
+.k i{display:block;font-style:normal;font-size:16px;color:#acacb9;letter-spacing:1px}
+.k b{display:block;font-weight:normal;font-style:italic;font-size:36px;line-height:42px}
+u{text-decoration:none;font-style:normal;font-size:17px;color:#acacb9;margin-left:5px}
+.l{position:absolute;left:24px;width:752px;height:1px;background:#393c40}
+.t{position:absolute;white-space:nowrap;font-style:italic;font-size:26px;line-height:30px;text-align:right}
+.n{position:absolute;font-size:18px;line-height:30px;letter-spacing:1px;color:#d41945}
+.brak{color:#393c40}
+.uwaga,.k .uwaga{color:#ffb000}
+</style></head><body>
+<svg id="s" width="800" height="196" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="p"></div>
+<script>
+// ES5, stary WebKit. Tylko czyta. GetVINCode celowo nieuzywane.
+var REZERWA = 7;                                 // litry, przyjete
+var NS = 'http://www.w3.org/2000/svg', s = document.getElementById('s'), p = document.getElementById('p'), licznik = 0;
+
+function el(nazwa, a, rodzic, tekst) {
+  var e = document.createElementNS(NS, nazwa), k;
+  for (k in a) { e.setAttribute(k, a[k]); }
+  if (tekst !== undefined) { e.appendChild(document.createTextNode(tekst)); }
+  (rodzic || s).appendChild(e); return e;
+}
+function div(klasa, x, y, w, html) {
+  var e = document.createElement('div');
+  e.className = klasa; e.style.left = x + 'px'; e.style.top = y + 'px';
+  if (w) { e.style.width = w + 'px'; }
+  e.innerHTML = html; p.appendChild(e); return e;
+}
+
+// Cyfry z siedmiu segmentow, pochylone. Kolejnosc: gora, prawa gorna, prawa dolna, dol, lewa dolna, lewa gorna, srodek.
+var WZOR = ['1111110', '0110000', '1101101', '1111001', '0110011', '1011011', '1011111', '1110000', '1111111', '1111011'];
+function cyfry(prawy, y, ile, w, h, g) {
+  var tab = [], c, i, x, grupa, o = g / 2, m = h / 2, f = 2;
+  function poz(px, py) { return 'M' + (px + f) + ' ' + py + 'l' + o + ' ' + -o + 'H' + (px + w - f - o) + 'l' + o + ' ' + o + 'l' + -o + ' ' + o + 'H' + (px + f + o) + 'z'; }
+  function pion(px, py) { return 'M' + px + ' ' + (py + f) + 'l' + o + ' ' + o + 'V' + (py + m - f - o) + 'l' + -o + ' ' + o + 'l' + -o + ' ' + -o + 'V' + (py + f + o) + 'z'; }
+  grupa = el('g', { transform: 'translate(' + (y + h) * 0.14 + ' 0) skewX(-8)' });
+  for (c = 0; c < ile; c++) {
+    x = prawy - (ile - c) * (w + g + 8) + g; tab[c] = [];
+    var d = [poz(x, y), pion(x + w, y), pion(x + w, y + m), poz(x, y + h), pion(x, y + m), pion(x, y), poz(x, y + m)];
+    for (i = 0; i < 7; i++) { tab[c][i] = el('path', { d: d[i], fill: '#15161a' }, grupa); }
+  }
+  return function (v) {
+    var t = v === null ? '' : String(Math.max(0, Math.round(v))), z;
+    while (t.length < ile) { t = ' ' + t; }
+    for (c = 0; c < ile; c++) {
+      z = v === null ? '0000001' : t.charAt(c) === ' ' ? '0000000' : WZOR[+t.charAt(c)];
+      for (i = 0; i < 7; i++) { tab[c][i].setAttribute('fill', z.charAt(i) === '1' ? (v === null ? '#393c40' : '#eeeeff') : '#15161a'); }
+    }
+  };
+}
+function kratka(x, y, nazwa) {
+  var e = div('k', x, y, 0, '<i>' + nazwa + '</i><b class="brak">&mdash;</b>'), b = e.lastChild, i = e.firstChild;
+  return function (tekst, jedn, uwaga) {
+    b.className = tekst === null ? 'brak' : uwaga ? 'uwaga' : '';
+    b.innerHTML = tekst === null ? '&mdash;' : tekst + (jedn ? '<u>' + jedn + '</u>' : '');
+    i.innerHTML = uwaga || nazwa; i.className = uwaga ? 'uwaga' : '';
+  };
+}
+function pole(x, y, w, jedn) {
+  var e = div('t brak', x, y, w, '&mdash;');
+  return function (tekst) { e.className = tekst === null ? 't brak' : 't'; e.innerHTML = tekst === null ? '&mdash;' : tekst + '<u>' + jedn + '</u>'; };
+}
+function tysiace(v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, ' '); }
+function dzies(v) { return (v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(1).replace('.', ','); }
+function calk(v) { return (v < 0 ? '\u2212' : '') + Math.abs(Math.round(v)); }
+
+function auto(nazwa) {
+  try {
+    if (typeof Car === 'undefined') { return null; }
+    var v = parseFloat(Car[nazwa]()); return isNaN(v) || v < 0 ? null : v;
+  } catch (e) { return null; }
+}
+// Program "sygnaly" co sekunde zapisuje dane.js z wywolaniem silnik({nr:..., s328:..., s295:...}).
+var dane = null, nrDanych = -1, swieze = -99;
+function silnik(d) { if (d.nr !== nrDanych) { nrDanych = d.nr; dane = d; swieze = licznik; } }
+function wczytaj() {
+  var e = document.createElement('script');
+  e.onload = e.onerror = function () { document.body.removeChild(e); };
+  e.src = 'dane.js?' + new Date().getTime();     // nowy adres, bo przegladarka pamieta stary plik
+  document.body.appendChild(e);
+}
+function sygnal(nr, zly, dziel, minus) {         // zly = same jedynki, czyli "brak wartosci"; dane starsze niz 4 s = brak
+  var v = dane && licznik - swieze < 8 ? dane['s' + nr] : undefined;
+  return v === undefined || v >= zly ? null : v / dziel - (minus || 0);
+}
+
+// --- uklad ---
+el('path', { d: 'M392 20L364 180H372L400 20z', fill: '#d41945' });
+el('path', { d: 'M408 20L380 180H383L411 20z', fill: '#bd1735' });
+var predkosc = cyfry(292, 26, 3, 66, 134, 15), obroty = cyfry(712, 26, 4, 54, 134, 14);
+el('text', { x: 310, y: 164, fill: '#acacb9', 'font-size': 20 }, s, 'km/h');
+el('text', { x: 726, y: 164, fill: '#acacb9', 'font-size': 20 }, s, 'obr.');
+var stan = el('text', { x: 776, y: 192, 'text-anchor': 'end', fill: '#ffb000', 'font-size': 16 }, s, '');
+div('l', 24, 200, 0, '');
+var spal = kratka(24, 209, 'SPALANIE'), paliwo = kratka(194, 209, 'PALIWO'), zasieg = kratka(316, 209, 'ZASIĘG'),
+    plyn = kratka(470, 209, 'PŁYN'), zewn = kratka(620, 209, 'NA ZEWNĄTRZ');
+div('l', 24, 276, 0, '');
+var trasy = [], i;
+for (i = 0; i < 2; i++) {
+  div('n', 24, 284 + 34 * i, 0, 'TRASA ' + (i + 1));
+  trasy[i] = [pole(120, 284 + 34 * i, 130, 'km'), pole(256, 284 + 34 * i, 170, 'l/100'), pole(430, 284 + 34 * i, 130, 'km/h')];
+}
+div('n', 600, 284, 0, 'MAX'); div('n', 600, 318, 0, 'LICZNIK');
+var maks = pole(660, 284, 116, 'km/h'), przebieg = div('t brak', 672, 318, 100, '&mdash;');
+div('k', 24, 354, 0, '<i id="opis"></i>');
+
+var ost = {}, vMax = 0;
+function gdyZmiana(k, v, f) { if (ost[k] !== v) { ost[k] = v; f(v); } }
+function trasa(k, nr, v, d, c) {
+  gdyZmiana(k + 'd', sygnal(d, 65535, 1), function (x) { trasy[nr][0](x === null ? null : tysiace(x)); });
+  gdyZmiana(k + 's', sygnal(c, 65535, 10), function (x) { trasy[nr][1](x === null ? null : dzies(x)); });
+  gdyZmiana(k + 'v', sygnal(v, 255, 1), function (x) { trasy[nr][2](x === null ? null : calk(x)); });
+}
+function odswiez() {
+  licznik++;
+  gdyZmiana('v', auto('GetSpeed'), function (v) {
+    predkosc(v); if (v !== null && v >= vMax) { vMax = v; maks(calk(v)); }
+  });
+  var o = sygnal(295, 65535, 8);
+  gdyZmiana('o', o === null ? null : Math.round(o / 10) * 10, obroty);
+  gdyZmiana('t', sygnal(328, 255, 1, 40), function (v) { plyn(v === null ? null : calk(v), '°C'); });
+  gdyZmiana('e', sygnal(330, 255, 2, 40), function (v) { zewn(v === null ? null : dzies(v), '°C'); });
+  gdyZmiana('c', sygnal(595, 65535, 10), function (v) { spal(v === null ? null : dzies(v), 'l/100'); });
+  trasa('a', 0, 649, 650, 651); trasa('b', 1, 646, 647, 648);
+  gdyZmiana('b', licznik > 6 && licznik - swieze >= 8, function (v) { stan.firstChild.nodeValue = v ? 'brak nowych danych' : ''; });
+  if (licznik % 2 === 1) { wczytaj(); }
+  if (licznik % 4 === 1) {
+    gdyZmiana('l', auto('GetFuelLevel'), function (v) { paliwo(v === null ? null : calk(v), 'l', v !== null && v <= REZERWA ? 'REZERWA' : ''); });
+    gdyZmiana('z', auto('GetAutonomy'), function (v) { zasieg(v === null ? null : calk(v), 'km'); });
+    gdyZmiana('p', auto('GetMileage'), function (v) { przebieg.className = v === null ? 't brak' : 't'; przebieg.innerHTML = v === null ? '&mdash;' : tysiace(v); });
+    document.title = 'DANE ' + licznik + '; v=' + ost.v + '; l=' + ost.l + '; z=' + ost.z + '; obr=' + ost.o + '; plyn=' + ost.t + '; zewn=' + ost.e +
+      '; spal=' + ost.c + '; t1=' + ost.ad + '/' + ost.as + '/' + ost.av + '; t2=' + ost.bd + '/' + ost.bs + '/' + ost.bv + '; ekran=' + innerWidth + 'x' + innerHeight;
+  }
+}
+odswiez();
+setInterval(odswiez, 500);
+</script></body></html>

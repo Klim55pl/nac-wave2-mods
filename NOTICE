@@ -1,0 +1,12 @@
+Projekt hobbystyczny, niezwiązany z PSA, Stellantis, Peugeot ani Continental i przez nie niewspierany.
+Hobby project, not affiliated with or supported by PSA, Stellantis, Peugeot or Continental.
+
+- Repozytorium nie zawiera fabrycznych plików NAC. build.py wstawia własny kod do plików skopiowanych z NAC
+  użytkownika. Krótkie fragmenty i nazwy w build.py służą tylko do znalezienia miejsca wstawienia i do współpracy.
+  The repository contains no factory NAC files. build.py inserts its own code into files copied from the user's NAC.
+- data-screen/files/sygnaly jest zbudowany z data-screen/sygnaly.c i statycznie zawiera bibliotekę musl
+  (MIT, Copyright (c) 2005-2020 Rich Felker, et al.), https://musl.libc.org, dostarczaną z Zig.
+  data-screen/files/sygnaly is built from data-screen/sygnaly.c and statically includes musl (MIT, as above).
+
+Nazwy i znaki towarowe należą do ich właścicieli. / Names and trademarks belong to their owners.
+Używasz na własną odpowiedzialność. / Use at your own risk.
