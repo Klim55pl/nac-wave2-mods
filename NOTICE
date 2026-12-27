@@ -8,5 +8,8 @@ Hobby project, not affiliated with or supported by PSA, Stellantis, Peugeot or C
   (MIT, Copyright (c) 2005-2020 Rich Felker, et al.), https://musl.libc.org, dostarczaną z Zig.
   data-screen/files/sygnaly is built from data-screen/sygnaly.c and statically includes musl (MIT, as above).
 
+Zrzuty w docs/ pokazują fabryczny interfejs NAC; jego grafiki należą do PSA/Stellantis i nie obejmuje ich licencja MIT.
+Screenshots in docs/ show the stock NAC interface; its graphics belong to PSA/Stellantis and are not covered by the MIT licence.
+
 Nazwy i znaki towarowe należą do ich właścicieli. / Names and trademarks belong to their owners.
 Używasz na własną odpowiedzialność. / Use at your own risk.

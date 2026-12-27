@@ -1,133 +1,139 @@
-# Mody do PSA NAC Wave 2
+# Mods for PSA NAC Wave 2
 
-**Polski** | [English](README.en.md)
+**English** | [Polski](README.pl.md)
 
-Dwa niezależne dodatki do fabrycznego ekranu NAC. Możesz wgrać jeden albo oba.
+Two independent additions to the stock NAC interface. Install one or both.
 
-| Mod | Co robi |
+| Mod | What it does |
 |---|---|
-| **`climate-buttons`** | przyciski `− temperatura +` i `− nawiew +` w górnym pasku, bez otwierania ekranu klimatyzacji |
-| **`data-screen`** | własny ekran z danymi auta, otwierany tapnięciem w temperaturę zewnętrzną |
+| **`climate-buttons`** | `− temperature +` and `− fan +` buttons in the top bar, without opening the climate screen |
+| **`data-screen`** | a custom screen with car data, opened by tapping the outside temperature |
 
-![Przyciski klimatyzacji](docs/climate-buttons.png)
+**Climate buttons**
 
-![Ekran z danymi](docs/data-screen.png)
+![Climate buttons](docs/climate-buttons.png)
 
-*Zrzuty z auta na postoju, przebieg zamazany.*
+![Climate buttons, full screen](docs/climate-buttons-full.png)
 
-Moje pozostałe projekty do Wave 2:
-[motywy ikon](https://github.com/Klim55pl/nac-wave2-gt-theme) i
-[logotypy polskich stacji radiowych](https://github.com/Klim55pl/nac-wave2-polish-radio-logos).
+**Data screen**
 
-## Co sprawdzono
+![Data screen](docs/data-screen.png)
 
-Jedno auto: **Peugeot 308 II (T9) SW GT Line 2019, 1.5 BlueHDi, EAT8, NAC Wave 2, firmware `21.08.90.52`**, motyw Pixel.
+*Screenshots from the parked car, odometer blanked. The data screen labels are in Polish.*
 
-| | Stan |
+My other Wave 2 projects:
+[icon themes](https://github.com/Klim55pl/nac-wave2-gt-theme) and
+[Polish radio station logos](https://github.com/Klim55pl/nac-wave2-polish-radio-logos).
+
+## What was tested
+
+One car: **Peugeot 308 II (T9) SW GT Line 2019, 1.5 BlueHDi, EAT8, NAC Wave 2, firmware `21.08.90.52`**, Pixel theme.
+
+| | Status |
 |---|---|
-| Przyciski klimatyzacji | ✅ działają w aucie |
-| Ekran z danymi, postój z pracującym silnikiem | ✅ działa w aucie |
-| Ekran z danymi podczas jazdy i przy długiej pracy | ⚠️ niesprawdzone |
-| Obroty i temperatura płynu względem zegarów | ⚠️ nieporównane |
-| Spalanie chwilowe | ⚠️ jednostka i przelicznik to założenie |
-| Android Auto i CarPlay | ⚠️ niesprawdzone |
-| `install.ps1` i `build.py` z tego repozytorium | 🖥️ tylko symulacja NAC na PC; budują pliki identyczne z działającymi w aucie |
+| Climate buttons | ✅ work in the car |
+| Data screen, parked with the engine running | ✅ works in the car |
+| Data screen while driving and over long periods | ⚠️ not tested |
+| Engine speed and coolant temperature against the gauges | ⚠️ not compared |
+| Instant consumption | ⚠️ unit and scale are an assumption |
+| Android Auto and CarPlay | ⚠️ not tested |
+| `install.ps1` and `build.py` from this repository | 🖥️ PC simulation of the NAC only; they build files identical to those working in the car |
 
-Na innym firmware `build.py` i instalator odmówią pracy, bo sprawdzają sumy fabrycznych plików.
+On other firmware `build.py` and the installer refuse to work, because they check the checksums of the factory files.
 
-## Zanim zaczniesz
+## Before you start
 
-- NAC Wave 2 z **rootem** przez [ludwig-v/open-my-nac](https://github.com/ludwig-v/open-my-nac). Skrypt korzysta z powłoki na porcie 31337.
-- Windows i Python 3, bez dodatkowych bibliotek.
-- Auto na postoju, silnik pracuje przez cały czas połączenia. W trybie eco Wi-Fi się zrywa.
+- NAC Wave 2 with **root** through [ludwig-v/open-my-nac](https://github.com/ludwig-v/open-my-nac). The script uses its shell on port 31337.
+- Windows and Python 3, no extra libraries.
+- Car parked, engine running for the whole connection. Wi-Fi drops in eco mode.
 
-> ⚠️ **Nigdy nie restartuj NAC-a komendą `reboot`** (ryzyko pętli restartów), tylko zapłonem.
-> Ekranu z danymi nie obsługuj podczas jazdy. Robisz to na własną odpowiedzialność.
+> ⚠️ **Never restart the NAC with `reboot`** (risk of a boot loop), only with the ignition.
+> Do not operate the data screen while driving. You do this at your own risk.
 
-## Wgranie
+## Installing
 
-Repozytorium nie zawiera plików PSA. Paczkę budujesz z plików skopiowanych z własnego NAC. Połącz laptop z Wi-Fi
-`OPEN-MY-NAC`. Przykład dla `climate-buttons`; dla ekranu wpisz `data-screen`.
+The repository contains no PSA files. You build the package from files copied from your own NAC. Connect the laptop to the
+`OPEN-MY-NAC` Wi-Fi. The example uses `climate-buttons`; for the screen use `data-screen`.
 
-**1. Skopiuj pliki z NAC** (niczego nie zmienia, kopia trafia do `backups/`):
+**1. Copy the files from the NAC** (changes nothing, the copy goes to `backups/`):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Mod climate-buttons -Backup
 ```
 
-**2. Zbuduj paczkę:**
+**2. Build the package:**
 
 ```powershell
 python build.py climate-buttons
 ```
 
-**3. Wgraj:**
+**3. Install:**
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Mod climate-buttons
 ```
 
-Poczekaj na `DONE:`. Potem zapłon OFF, odczekaj, aż zgasną diody NAC i ESP, zapłon ON.
+Wait for `DONE:`. Then ignition OFF, wait until the NAC and ESP LEDs go out, ignition ON.
 
-Skrypt sam szuka NAC pod adresami `192.168.4.2`–`.8`. Możesz też podać adres: `-Ip 192.168.4.4`.
+The script looks for the NAC at `192.168.4.2`–`.8`. You can also give the address: `-Ip 192.168.4.4`.
 
-## Cofnięcie
+## Reverting
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Mod climate-buttons -Revert
 ```
 
-Potrzebna jest zbudowana paczka, więc nie usuwaj plików `.tgz`. Fabryczne pliki leżą też na NAC, nie usuwaj ich:
-`/media/datastore/ui/przyciski-klimy.orig.tgz` oraz plik `.orig` w `/media/datastore/ui/ekran-auta/`.
+This needs the built package, so keep the `.tgz` files. The factory files are also kept on the NAC, do not delete them:
+`/media/datastore/ui/przyciski-klimy.orig.tgz` and the `.orig` file in `/media/datastore/ui/ekran-auta/`.
 
-## Jak to działa
+## How it works
 
-**Przyciski klimatyzacji.** Pasek i ekran klimatyzacji to dwa osobne procesy. Pasek zapisuje kliknięcia do pliku
-w `/tmp`, a odbiornik dodany do fabrycznego ekranu klimatyzacji wywołuje te same funkcje, co jego własne przyciski.
-Gdy odbiornik nie odpowiada, zostaje fabryczny pasek.
+**Climate buttons.** The top bar and the climate screen are two separate processes. The bar writes the taps to a file in
+`/tmp`, and a receiver added to the stock climate screen calls the same functions as its own buttons.
+When the receiver does not answer, the stock bar stays.
 
-- Strona pasażera podąża za kierowcą.
-- W pasku nie ma fabrycznego napisu A/C.
-- Tapnięcie w środek nadal otwiera pełny ekran klimatyzacji.
+- The passenger side follows the driver.
+- The stock A/C label is not shown in the bar.
+- Tapping the middle still opens the full climate screen.
 
-**Ekran z danymi.** Zwykła strona HTML w przeglądarce NAC. Pokazuje prędkość, obroty, spalanie, paliwo, zasięg,
-temperaturę płynu i zewnętrzną, dwie trasy, prędkość maksymalną i przebieg. Część wartości podaje fabryczny obiekt
-`Car`, resztę mały program [`sygnaly.c`](data-screen/sygnaly.c).
+**Data screen.** A plain HTML page in the NAC browser. It shows speed, engine speed, consumption, fuel, range, coolant and
+outside temperature, two trips, maximum speed and the odometer. Some values come from the stock `Car` object, the rest
+from a small program, [`sygnaly.c`](data-screen/sygnaly.c).
 
-- Program tylko czyta (`getSignals`), raz na sekundę. Przy błędzie kończy pracę i nie próbuje ponownie.
-- Zaraz po starcie NAC strona otwiera się po około 75 sekundach, bo przeglądarka NAC wolno wstaje.
-- Mod dodaje trzy jednostki systemd w `/etc/systemd/system`.
+- The program only reads (`getSignals`), once a second. On an error it exits and does not retry.
+- Right after the NAC starts, the page takes about 75 seconds to open, because the NAC browser starts slowly.
+- The mod adds three systemd units in `/etc/systemd/system`.
 
-| Sygnał | Znaczenie | Przelicznik | Pewność |
+| Signal | Meaning | Conversion | Confidence |
 |---|---|---|---|
-| 328 | temperatura płynu | surowa − 40 | nieporównana z zegarem |
-| 330 | temperatura zewnętrzna | surowa / 2 − 40 | zgodna z paskiem w dwóch punktach |
-| 295 | obroty | surowa / 8 | dzielnik dobrany |
-| 595 | spalanie chwilowe | surowa / 10 | założenie |
-| 646–651 | trasy: dystans, spalanie, prędkość | różne | zgodne z wyświetlaczem między zegarami; kolejność tras 1 i 2 niepotwierdzona |
+| 328 | coolant temperature | raw − 40 | not compared with the gauge |
+| 330 | outside temperature | raw / 2 − 40 | matches the top bar at two points |
+| 295 | engine speed | raw / 8 | divisor fitted |
+| 595 | instant consumption | raw / 10 | assumption |
+| 646–651 | trips: distance, consumption, speed | various | match the display between the gauges; order of trips 1 and 2 not confirmed |
 
-Program możesz zbudować sam (Zig 0.13.0), w folderze `data-screen`:
+You can build the program yourself (Zig 0.13.0), in the `data-screen` folder:
 
 ```powershell
 zig cc -target arm-linux-musleabi -mcpu=cortex_a9 -static -Os -s -Wall -Wextra -o files/sygnaly sygnaly.c
 ```
 
-Komentarze i nazwy w kodzie są po polsku.
+Comments and names in the code are in Polish.
 
-## Gdy pojawi się `ERROR`
+## If you see `ERROR`
 
-- **„nothing was changed”**: na NAC nic się nie zmieniło. Popraw przyczynę i spróbuj ponownie.
-- **„run it again”**: powtórz to samo polecenie.
-- **Zerwane Wi-Fi**: połącz się ponownie i powtórz to samo polecenie.
+- **"nothing was changed"**: nothing changed on the NAC. Fix the cause and try again.
+- **"run it again"**: repeat the same command.
+- **Wi-Fi dropped**: reconnect and repeat the same command.
 
-## Źródła i prawa
+## Credits and rights
 
-- [ludwig-v/open-my-nac](https://github.com/ludwig-v/open-my-nac): root i powłoka.
-- [Angels-group/nac_wave_reborn](https://github.com/Angels-group/nac_wave_reborn): opis usługi sygnałów NAC (`getSignals`)
-  oraz numery sygnałów temperatury płynu, temperatury zewnętrznej i obrotów. `sygnaly.c` napisałem osobno, bez kodu z tamtego projektu.
-  Samego Reborn nie instalowałem. [Moje wyniki z auta](https://github.com/Angels-group/nac_wave_reborn/issues/1).
-- [ludwig-v/psa-nac-firmware-reverse-engineering](https://github.com/ludwig-v/psa-nac-firmware-reverse-engineering): rozpakowanie firmware.
-- [kevinbioj/psa-nac-wave2-system-tweaks](https://github.com/kevinbioj/psa-nac-wave2-system-tweaks): wzór bezpiecznego postępowania przy modach Wave 2.
+- [ludwig-v/open-my-nac](https://github.com/ludwig-v/open-my-nac): root and shell.
+- [Angels-group/nac_wave_reborn](https://github.com/Angels-group/nac_wave_reborn): description of the NAC signal service
+  (`getSignals`) and the ids of the coolant, outside temperature and engine speed signals. `sygnaly.c` was written separately,
+  without code from that project. I did not install Reborn itself. [My results from the car](https://github.com/Angels-group/nac_wave_reborn/issues/1).
+- [ludwig-v/psa-nac-firmware-reverse-engineering](https://github.com/ludwig-v/psa-nac-firmware-reverse-engineering): unpacking the firmware.
+- [kevinbioj/psa-nac-wave2-system-tweaks](https://github.com/kevinbioj/psa-nac-wave2-system-tweaks): a model for modding Wave 2 safely.
 
-Narzędzia powstały z pomocą AI. Mój kod jest na licencji [MIT](LICENSE). Nie publikuj folderu `backups/` ani zbudowanych
-paczek `.tgz`, bo zawierają kod PSA. Szczegóły: [NOTICE](NOTICE).
+The tools were prepared with AI assistance. My code is under the [MIT](LICENSE) licence. Do not publish the `backups/`
+folder or the built `.tgz` packages, they contain PSA code. Details: [NOTICE](NOTICE).
