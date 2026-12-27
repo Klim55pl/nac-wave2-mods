@@ -123,6 +123,9 @@ Komentarze i nazwy w kodzie są po polsku.
 ## Źródła i prawa
 
 - [ludwig-v/open-my-nac](https://github.com/ludwig-v/open-my-nac): root i powłoka.
+- [Angels-group/nac_wave_reborn](https://github.com/Angels-group/nac_wave_reborn): opis usługi sygnałów NAC (`getSignals`)
+  oraz numery sygnałów temperatury płynu, temperatury zewnętrznej i obrotów. `sygnaly.c` napisałem osobno, bez kodu z tamtego projektu.
+  Samego Reborn nie instalowałem. [Moje wyniki z auta](https://github.com/Angels-group/nac_wave_reborn/issues/1).
 - [ludwig-v/psa-nac-firmware-reverse-engineering](https://github.com/ludwig-v/psa-nac-firmware-reverse-engineering): rozpakowanie firmware.
 - [kevinbioj/psa-nac-wave2-system-tweaks](https://github.com/kevinbioj/psa-nac-wave2-system-tweaks): wzór bezpiecznego postępowania przy modach Wave 2.
 

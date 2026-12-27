@@ -123,6 +123,9 @@ Comments and names in the code are in Polish.
 ## Credits and rights
 
 - [ludwig-v/open-my-nac](https://github.com/ludwig-v/open-my-nac): root and shell.
+- [Angels-group/nac_wave_reborn](https://github.com/Angels-group/nac_wave_reborn): description of the NAC signal service
+  (`getSignals`) and the ids of the coolant, outside temperature and engine speed signals. `sygnaly.c` was written separately,
+  without code from that project. I did not install Reborn itself. [My results from the car](https://github.com/Angels-group/nac_wave_reborn/issues/1).
 - [ludwig-v/psa-nac-firmware-reverse-engineering](https://github.com/ludwig-v/psa-nac-firmware-reverse-engineering): unpacking the firmware.
 - [kevinbioj/psa-nac-wave2-system-tweaks](https://github.com/kevinbioj/psa-nac-wave2-system-tweaks): a model for modding Wave 2 safely.
 
