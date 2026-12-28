@@ -6,4 +6,4 @@ case "$a" in
   unix:path=*) a=${a#unix:path=}; a=${a%%,*} ;;
   *) echo "brak adresu: $a" > $K/sygnaly.log; exit 0 ;;
 esac
-exec $K/sygnaly "$a" $K/dane.js 43200 328 295 330 595 646 647 648 649 650 651 2> $K/sygnaly.log
+exec $K/sygnaly "$a" $K/dane.js 43200 328 295 330 410 595 646 647 648 649 650 651 2> $K/sygnaly.log

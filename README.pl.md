@@ -21,6 +21,10 @@ Dwa niezależne dodatki do fabrycznego ekranu NAC. Możesz wgrać jeden albo oba
 
 *Zrzuty z auta na postoju, przebieg zamazany.*
 
+Obecna wersja z **temperaturą oleju**, podgląd z PC z przykładowymi liczbami:
+
+![Ekran z temperaturą oleju](docs/data-screen-oil.png)
+
 Moje pozostałe projekty do Wave 2:
 [motywy ikon](https://github.com/Klim55pl/nac-wave2-gt-theme) i
 [logotypy polskich stacji radiowych](https://github.com/Klim55pl/nac-wave2-polish-radio-logos).
@@ -35,7 +39,8 @@ Jedno auto: **Peugeot 308 II (T9) SW GT Line 2019, 1.5 BlueHDi, EAT8, NAC Wave 2
 | Ekran z danymi, postój z pracującym silnikiem | ✅ działa w aucie |
 | Ekran z danymi podczas jazdy i przy długiej pracy | ⚠️ niesprawdzone |
 | Obroty i temperatura płynu względem zegarów | ⚠️ nieporównane |
-| Spalanie chwilowe | ⚠️ jednostka i przelicznik to założenie |
+| Temperatura oleju | ✅ różnica do 1,2 °C od sterownika silnika przez OBD, tylko w zakresie 41–44 °C; ⚠️ gorący olej niesprawdzony |
+| Spalanie chwilowe | ✅ przelicznik i jednostka (l/100 km) potwierdzone w aucie |
 | Android Auto i CarPlay | ⚠️ niesprawdzone |
 | `install.ps1` i `build.py` z tego repozytorium | 🖥️ tylko symulacja NAC na PC; budują pliki identyczne z działającymi w aucie |
 
@@ -97,7 +102,7 @@ Gdy odbiornik nie odpowiada, zostaje fabryczny pasek.
 - Tapnięcie w środek nadal otwiera pełny ekran klimatyzacji.
 
 **Ekran z danymi.** Zwykła strona HTML w przeglądarce NAC. Pokazuje prędkość, obroty, spalanie, paliwo, zasięg,
-temperaturę płynu i zewnętrzną, dwie trasy, prędkość maksymalną i przebieg. Część wartości podaje fabryczny obiekt
+temperaturę płynu, oleju i zewnętrzną, dwie trasy, prędkość maksymalną i przebieg. Część wartości podaje fabryczny obiekt
 `Car`, resztę mały program [`sygnaly.c`](data-screen/sygnaly.c).
 
 - Program tylko czyta (`getSignals`), raz na sekundę. Przy błędzie kończy pracę i nie próbuje ponownie.
@@ -109,7 +114,8 @@ temperaturę płynu i zewnętrzną, dwie trasy, prędkość maksymalną i przebi
 | 328 | temperatura płynu | surowa − 40 | nieporównana z zegarem |
 | 330 | temperatura zewnętrzna | surowa / 2 − 40 | zgodna z paskiem w dwóch punktach |
 | 295 | obroty | surowa / 8 | dzielnik dobrany |
-| 595 | spalanie chwilowe | surowa / 10 | założenie |
+| 410 | temperatura oleju | surowa − 40, 255 = brak | zgodna ze sterownikiem silnika przy 41–44 °C |
+| 595 | spalanie chwilowe | surowa / 10, l/100 km | potwierdzone w aucie |
 | 646–651 | trasy: dystans, spalanie, prędkość | różne | zgodne z wyświetlaczem między zegarami; kolejność tras 1 i 2 niepotwierdzona |
 
 Program możesz zbudować sam (Zig 0.13.0), w folderze `data-screen`:
@@ -132,6 +138,8 @@ Komentarze i nazwy w kodzie są po polsku.
 - [Angels-group/nac_wave_reborn](https://github.com/Angels-group/nac_wave_reborn): opis usługi sygnałów NAC (`getSignals`)
   oraz numery sygnałów temperatury płynu, temperatury zewnętrznej i obrotów. `sygnaly.c` napisałem osobno, bez kodu z tamtego projektu.
   Samego Reborn nie instalowałem. [Moje wyniki z auta](https://github.com/Angels-group/nac_wave_reborn/issues/1).
+- [morcibacsi/psa-nac-toolbox](https://github.com/morcibacsi/psa-nac-toolbox) i
+  [PSAVanCanBridge](https://github.com/morcibacsi/PSAVanCanBridge): znaczenie i przelicznik temperatury oleju w ramce CAN `0x161`.
 - [ludwig-v/psa-nac-firmware-reverse-engineering](https://github.com/ludwig-v/psa-nac-firmware-reverse-engineering): rozpakowanie firmware.
 - [kevinbioj/psa-nac-wave2-system-tweaks](https://github.com/kevinbioj/psa-nac-wave2-system-tweaks): wzór bezpiecznego postępowania przy modach Wave 2.
 

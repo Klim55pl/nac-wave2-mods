@@ -98,8 +98,8 @@ el('text', { x: 310, y: 164, fill: '#acacb9', 'font-size': 20 }, s, 'km/h');
 el('text', { x: 726, y: 164, fill: '#acacb9', 'font-size': 20 }, s, 'obr.');
 var stan = el('text', { x: 776, y: 192, 'text-anchor': 'end', fill: '#ffb000', 'font-size': 16 }, s, '');
 div('l', 24, 200, 0, '');
-var spal = kratka(24, 209, 'SPALANIE'), paliwo = kratka(194, 209, 'PALIWO'), zasieg = kratka(316, 209, 'ZASIĘG'),
-    plyn = kratka(470, 209, 'PŁYN'), zewn = kratka(620, 209, 'NA ZEWNĄTRZ');
+var spal = kratka(24, 209, 'SPALANIE'), paliwo = kratka(158, 209, 'PALIWO'), zasieg = kratka(266, 209, 'ZASIĘG'),
+    plyn = kratka(402, 209, 'PŁYN'), olej = kratka(514, 209, 'OLEJ'), zewn = kratka(632, 209, 'NA ZEWNĄTRZ');
 div('l', 24, 276, 0, '');
 var trasy = [], i;
 for (i = 0; i < 2; i++) {
@@ -125,6 +125,7 @@ function odswiez() {
   var o = sygnal(295, 65535, 8);
   gdyZmiana('o', o === null ? null : Math.round(o / 10) * 10, obroty);
   gdyZmiana('t', sygnal(328, 255, 1, 40), function (v) { plyn(v === null ? null : calk(v), '°C'); });
+  gdyZmiana('j', sygnal(410, 255, 1, 40), function (v) { olej(v === null ? null : calk(v), '°C'); });
   gdyZmiana('e', sygnal(330, 255, 2, 40), function (v) { zewn(v === null ? null : dzies(v), '°C'); });
   gdyZmiana('c', sygnal(595, 65535, 10), function (v) { spal(v === null ? null : dzies(v), 'l/100'); });
   trasa('a', 0, 649, 650, 651); trasa('b', 1, 646, 647, 648);
@@ -134,7 +135,7 @@ function odswiez() {
     gdyZmiana('l', auto('GetFuelLevel'), function (v) { paliwo(v === null ? null : calk(v), 'l', v !== null && v <= REZERWA ? 'REZERWA' : ''); });
     gdyZmiana('z', auto('GetAutonomy'), function (v) { zasieg(v === null ? null : calk(v), 'km'); });
     gdyZmiana('p', auto('GetMileage'), function (v) { przebieg.className = v === null ? 't brak' : 't'; przebieg.innerHTML = v === null ? '&mdash;' : tysiace(v); });
-    document.title = 'DANE ' + licznik + '; v=' + ost.v + '; l=' + ost.l + '; z=' + ost.z + '; obr=' + ost.o + '; plyn=' + ost.t + '; zewn=' + ost.e +
+    document.title = 'DANE ' + licznik + '; v=' + ost.v + '; l=' + ost.l + '; z=' + ost.z + '; obr=' + ost.o + '; plyn=' + ost.t + '; olej=' + ost.j + '; zewn=' + ost.e +
       '; spal=' + ost.c + '; t1=' + ost.ad + '/' + ost.as + '/' + ost.av + '; t2=' + ost.bd + '/' + ost.bs + '/' + ost.bv + '; ekran=' + innerWidth + 'x' + innerHeight;
   }
 }

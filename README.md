@@ -21,6 +21,10 @@ Two independent additions to the stock NAC interface. Install one or both.
 
 *Screenshots from the parked car, odometer blanked. The data screen labels are in Polish.*
 
+Current version with **oil temperature** (`OLEJ`), PC preview with sample values:
+
+![Data screen with oil temperature](docs/data-screen-oil.png)
+
 My other Wave 2 projects:
 [icon themes](https://github.com/Klim55pl/nac-wave2-gt-theme) and
 [Polish radio station logos](https://github.com/Klim55pl/nac-wave2-polish-radio-logos).
@@ -35,7 +39,8 @@ One car: **Peugeot 308 II (T9) SW GT Line 2019, 1.5 BlueHDi, EAT8, NAC Wave 2, f
 | Data screen, parked with the engine running | ✅ works in the car |
 | Data screen while driving and over long periods | ⚠️ not tested |
 | Engine speed and coolant temperature against the gauges | ⚠️ not compared |
-| Instant consumption | ⚠️ unit and scale are an assumption |
+| Oil temperature | ✅ within 1.2 °C of the engine ECU value read over OBD, at 41–44 °C only; ⚠️ hot oil not checked |
+| Instant consumption | ✅ scale and unit (l/100 km) confirmed in the car |
 | Android Auto and CarPlay | ⚠️ not tested |
 | `install.ps1` and `build.py` from this repository | 🖥️ PC simulation of the NAC only; they build files identical to those working in the car |
 
@@ -96,7 +101,7 @@ When the receiver does not answer, the stock bar stays.
 - The stock A/C label is not shown in the bar.
 - Tapping the middle still opens the full climate screen.
 
-**Data screen.** A plain HTML page in the NAC browser. It shows speed, engine speed, consumption, fuel, range, coolant and
+**Data screen.** A plain HTML page in the NAC browser. It shows speed, engine speed, consumption, fuel, range, coolant, oil and
 outside temperature, two trips, maximum speed and the odometer. Some values come from the stock `Car` object, the rest
 from a small program, [`sygnaly.c`](data-screen/sygnaly.c).
 
@@ -109,7 +114,8 @@ from a small program, [`sygnaly.c`](data-screen/sygnaly.c).
 | 328 | coolant temperature | raw − 40 | not compared with the gauge |
 | 330 | outside temperature | raw / 2 − 40 | matches the top bar at two points |
 | 295 | engine speed | raw / 8 | divisor fitted |
-| 595 | instant consumption | raw / 10 | assumption |
+| 410 | oil temperature | raw − 40, 255 = no value | matches the engine ECU at 41–44 °C |
+| 595 | instant consumption | raw / 10, l/100 km | confirmed in the car |
 | 646–651 | trips: distance, consumption, speed | various | match the display between the gauges; order of trips 1 and 2 not confirmed |
 
 You can build the program yourself (Zig 0.13.0), in the `data-screen` folder:
@@ -132,6 +138,8 @@ Comments and names in the code are in Polish.
 - [Angels-group/nac_wave_reborn](https://github.com/Angels-group/nac_wave_reborn): description of the NAC signal service
   (`getSignals`) and the ids of the coolant, outside temperature and engine speed signals. `sygnaly.c` was written separately,
   without code from that project. I did not install Reborn itself. [My results from the car](https://github.com/Angels-group/nac_wave_reborn/issues/1).
+- [morcibacsi/psa-nac-toolbox](https://github.com/morcibacsi/psa-nac-toolbox) and
+  [PSAVanCanBridge](https://github.com/morcibacsi/PSAVanCanBridge): meaning and scale of the oil temperature byte in CAN frame `0x161`.
 - [ludwig-v/psa-nac-firmware-reverse-engineering](https://github.com/ludwig-v/psa-nac-firmware-reverse-engineering): unpacking the firmware.
 - [kevinbioj/psa-nac-wave2-system-tweaks](https://github.com/kevinbioj/psa-nac-wave2-system-tweaks): a model for modding Wave 2 safely.
 
