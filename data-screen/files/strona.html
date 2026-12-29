@@ -17,7 +17,7 @@ u{text-decoration:none;font-style:normal;font-size:17px;color:#acacb9;margin-lef
 <div id="p"></div>
 <script>
 // ES5, stary WebKit. Tylko czyta. GetVINCode celowo nieuzywane.
-var REZERWA = 7;                                 // litry, przyjete
+var BAK = 53, REZERWA = 7;                       // litry; GetFuelLevel to procent zbiornika, choc GetFuelUnit podaje "l"
 var NS = 'http://www.w3.org/2000/svg', s = document.getElementById('s'), p = document.getElementById('p'), licznik = 0;
 
 function el(nazwa, a, rodzic, tekst) {
@@ -132,7 +132,7 @@ function odswiez() {
   gdyZmiana('b', licznik > 6 && licznik - swieze >= 8, function (v) { stan.firstChild.nodeValue = v ? 'brak nowych danych' : ''; });
   if (licznik % 2 === 1) { wczytaj(); }
   if (licznik % 4 === 1) {
-    gdyZmiana('l', auto('GetFuelLevel'), function (v) { paliwo(v === null ? null : calk(v), 'l', v !== null && v <= REZERWA ? 'REZERWA' : ''); });
+    gdyZmiana('l', auto('GetFuelLevel'), function (v) { if (v !== null) { v = v * BAK / 100; } paliwo(v === null ? null : calk(v), 'l', v !== null && v <= REZERWA ? 'REZERWA' : ''); });
     gdyZmiana('z', auto('GetAutonomy'), function (v) { zasieg(v === null ? null : calk(v), 'km'); });
     gdyZmiana('p', auto('GetMileage'), function (v) { przebieg.className = v === null ? 't brak' : 't'; przebieg.innerHTML = v === null ? '&mdash;' : tysiace(v); });
     document.title = 'DANE ' + licznik + '; v=' + ost.v + '; l=' + ost.l + '; z=' + ost.z + '; obr=' + ost.o + '; plyn=' + ost.t + '; olej=' + ost.j + '; zewn=' + ost.e +

@@ -106,6 +106,8 @@ outside temperature, two trips, maximum speed and the odometer. Some values come
 from a small program, [`sygnaly.c`](data-screen/sygnaly.c).
 
 - The program only reads (`getSignals`), once a second. On an error it exits and does not retry.
+- `Car.GetFuelLevel` is a percentage of the tank, although the unit says litres. The page converts it using a 53 l tank
+  (`BAK` in `strona.html`; change it for another car). The converted value is not checked in the car yet.
 - Right after the NAC starts, the page takes about 75 seconds to open, because the NAC browser starts slowly.
 - The mod adds three systemd units in `/etc/systemd/system`.
 

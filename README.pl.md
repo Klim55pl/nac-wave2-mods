@@ -106,6 +106,8 @@ temperaturę płynu, oleju i zewnętrzną, dwie trasy, prędkość maksymalną i
 `Car`, resztę mały program [`sygnaly.c`](data-screen/sygnaly.c).
 
 - Program tylko czyta (`getSignals`), raz na sekundę. Przy błędzie kończy pracę i nie próbuje ponownie.
+- `Car.GetFuelLevel` to procent zbiornika, choć jednostka mówi o litrach. Strona przelicza go dla zbiornika 53 l
+  (`BAK` w `strona.html`; w innym aucie zmień). Przeliczona wartość nie jest jeszcze sprawdzona w aucie.
 - Zaraz po starcie NAC strona otwiera się po około 75 sekundach, bo przeglądarka NAC wolno wstaje.
 - Mod dodaje trzy jednostki systemd w `/etc/systemd/system`.
 
