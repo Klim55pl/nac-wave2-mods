@@ -37,8 +37,10 @@ Jedno auto: **Peugeot 308 II (T9) SW GT Line 2019, 1.5 BlueHDi, EAT8, NAC Wave 2
 |---|---|
 | Przyciski klimatyzacji | ✅ działają w aucie |
 | Ekran z danymi, postój z pracującym silnikiem | ✅ działa w aucie |
-| Ekran z danymi podczas jazdy i przy długiej pracy | ⚠️ niesprawdzone |
-| Obroty i temperatura płynu względem zegarów | ⚠️ nieporównane |
+| Ekran z danymi podczas jazdy | ✅ działa, kilka jazd |
+| Prędkość | ok. 3 km/h niższa niż na zegarach (na oko); ⚠️ nieporównana z GPS |
+| Ekran z danymi przy długiej pracy | ⚠️ niezmierzone |
+| Obroty i temperatura płynu | ✅ zgodne z zegarami |
 | Temperatura oleju | ✅ różnica do 1,2 °C od sterownika silnika przez OBD, tylko w zakresie 41–44 °C; ⚠️ gorący olej niesprawdzony |
 | Spalanie chwilowe | ✅ przelicznik i jednostka (l/100 km) potwierdzone w aucie |
 | Android Auto i CarPlay | ⚠️ niesprawdzone |
@@ -113,9 +115,9 @@ temperaturę płynu, oleju i zewnętrzną, dwie trasy, prędkość maksymalną i
 
 | Sygnał | Znaczenie | Przelicznik | Pewność |
 |---|---|---|---|
-| 328 | temperatura płynu | surowa − 40 | nieporównana z zegarem |
+| 328 | temperatura płynu | surowa − 40 | zgodna z zegarem |
 | 330 | temperatura zewnętrzna | surowa / 2 − 40 | zgodna z paskiem w dwóch punktach |
-| 295 | obroty | surowa / 8 | dzielnik dobrany |
+| 295 | obroty | surowa / 8 | dzielnik dobrany, zgodne z zegarem |
 | 410 | temperatura oleju | surowa − 40, 255 = brak | zgodna ze sterownikiem silnika przy 41–44 °C |
 | 595 | spalanie chwilowe | surowa / 10, l/100 km | potwierdzone w aucie |
 | 646–651 | trasy: dystans, spalanie, prędkość | różne | zgodne z wyświetlaczem między zegarami; kolejność tras 1 i 2 niepotwierdzona |

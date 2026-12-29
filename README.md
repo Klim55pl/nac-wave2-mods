@@ -37,8 +37,10 @@ One car: **Peugeot 308 II (T9) SW GT Line 2019, 1.5 BlueHDi, EAT8, NAC Wave 2, f
 |---|---|
 | Climate buttons | ✅ work in the car |
 | Data screen, parked with the engine running | ✅ works in the car |
-| Data screen while driving and over long periods | ⚠️ not tested |
-| Engine speed and coolant temperature against the gauges | ⚠️ not compared |
+| Data screen while driving | ✅ works, several drives |
+| Speed | about 3 km/h lower than the speedometer (rough estimate); ⚠️ not compared with GPS |
+| Data screen over long periods | ⚠️ not measured |
+| Engine speed and coolant temperature | ✅ agree with the gauges |
 | Oil temperature | ✅ within 1.2 °C of the engine ECU value read over OBD, at 41–44 °C only; ⚠️ hot oil not checked |
 | Instant consumption | ✅ scale and unit (l/100 km) confirmed in the car |
 | Android Auto and CarPlay | ⚠️ not tested |
@@ -113,9 +115,9 @@ from a small program, [`sygnaly.c`](data-screen/sygnaly.c).
 
 | Signal | Meaning | Conversion | Confidence |
 |---|---|---|---|
-| 328 | coolant temperature | raw − 40 | not compared with the gauge |
+| 328 | coolant temperature | raw − 40 | agrees with the gauge |
 | 330 | outside temperature | raw / 2 − 40 | matches the top bar at two points |
-| 295 | engine speed | raw / 8 | divisor fitted |
+| 295 | engine speed | raw / 8 | divisor fitted, agrees with the gauge |
 | 410 | oil temperature | raw − 40, 255 = no value | matches the engine ECU at 41–44 °C |
 | 595 | instant consumption | raw / 10, l/100 km | confirmed in the car |
 | 646–651 | trips: distance, consumption, speed | various | match the display between the gauges; order of trips 1 and 2 not confirmed |
